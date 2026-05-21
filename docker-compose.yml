@@ -1,0 +1,19 @@
+services:
+  homepage:
+    build:
+      context: .
+    image: homepage-dashboard:latest
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOMEPAGE_CACHE_DIR: /app/var/cache
+      HOMEPAGE_DATA_DIR: /app/var/data
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config
+      - ./var/cache:/app/var/cache
+      - ./var/data:/app/var/data

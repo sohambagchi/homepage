@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Homepage Dashboard
 
-## Getting Started
+Ambient editorial dashboard for a 23 inch 1080p landscape monitor in a browser or kiosk setup.
 
-First, run the development server:
+## Implemented V1
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Editorial Salon layout with adaptive day and night themes
+- Live weather from Open-Meteo for Salt Lake City
+- Live artwork of the day with Met and Art Institute of Chicago provider support
+- Live Google Calendar agenda from the primary calendar via OAuth
+- Live Google Tasks from a configured list title or first available list via OAuth
+- File-backed caching for weather, artwork metadata, and proxied artwork images
+- File-backed Google OAuth token storage under the runtime data directory
+- Sample Spotify section while Spotify OAuth integration is still pending
+- Privacy mode enabled by default with `Shift+P`
+- Browser reload shortcut with `Shift+R`
+- Docker Compose and `systemd` deployment scaffolding
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env`.
+3. Copy `config/homepage.config.example.json` to `config/homepage.config.json` if you want local overrides.
+4. Run `npm run dev`.
+5. Open `http://localhost:3000`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app will create runtime cache directories under `var/` by default.
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
+- Secrets and runtime paths live in `.env`
+- Non-secret display configuration lives in `config/homepage.config.json`
+- Persistent runtime state lives in `var/cache` and `var/data`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Docker Compose
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create `.env`.
+2. Optionally create `config/homepage.config.json`.
+3. Start the stack with `docker compose up -d --build`.
 
-## Deploy on Vercel
+The compose file exposes port `3000` on all interfaces and persists cache/data directories with bind mounts.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Kiosk Boot
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The recommended boot path is a host `systemd` unit that runs `docker compose` at boot. A starter unit file lives at `ops/systemd/homepage-dashboard.service`.
+
+## Remaining Live Integrations
+
+Spotify is still sample-backed in this pass. Google Calendar and Google Tasks now use the built-in OAuth flow documented in `docs/API_SETUP.md`.

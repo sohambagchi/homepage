@@ -1,0 +1,28 @@
+{
+  "locale": "en-US",
+  "timezone": "America/Denver",
+  "dateFormat": "MM-DD-YYYY",
+  "googleTasksListTitle": "My Tasks",
+  "weatherLocation": {
+    "name": "Salt Lake City, Utah",
+    "latitude": 40.7608,
+    "longitude": -111.891
+  },
+  "enabledModules": {
+    "artwork": true,
+    "weather": true,
+    "calendar": true,
+    "tasks": true,
+    "spotify": true
+  },
+  "artProviderOrder": ["met", "aic"],
+  "refreshIntervals": {
+    "weatherMinutes": 20,
+    "calendarMinutes": 10,
+    "spotifySeconds": 30
+  },
+  "shortcuts": {
+    "privacy": "Shift+P",
+    "refresh": "Shift+R"
+  }
+}

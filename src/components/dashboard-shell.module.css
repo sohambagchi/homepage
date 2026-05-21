@@ -1,0 +1,454 @@
+.page {
+  --day-page-text: #4a3324;
+  --day-page-text-soft: rgba(74, 51, 36, 0.72);
+  --day-page-text-muted: rgba(74, 51, 36, 0.54);
+  --night-page-text: #f0d7c3;
+  --night-page-text-soft: rgba(240, 215, 195, 0.76);
+  --night-page-text-muted: rgba(240, 215, 195, 0.54);
+  --art-text: #f0d7c3;
+  --art-text-soft: rgba(240, 215, 195, 0.82);
+  --page-background: #ece4d8;
+  --page-surface: #f5eee5;
+  --page-surface-strong: #faf4ec;
+  --page-line: rgba(34, 31, 28, 0.18);
+  --page-line-strong: rgba(34, 31, 28, 0.34);
+  --page-text: var(--day-page-text);
+  --page-text-soft: var(--day-page-text-soft);
+  --page-text-muted: var(--day-page-text-muted);
+  --page-shadow: 0 32px 90px rgba(50, 41, 34, 0.12);
+  --page-accent: #8a7661;
+  --page-accent-soft: rgba(138, 118, 97, 0.18);
+
+  min-height: 100vh;
+  background: var(--page-background);
+  color: var(--page-text);
+}
+
+.pageNight {
+  --page-background: #1b1714;
+  --page-surface: #2a2420;
+  --page-surface-strong: #332c27;
+  --page-line: rgba(236, 230, 222, 0.12);
+  --page-line-strong: rgba(236, 230, 222, 0.22);
+  --page-text: var(--night-page-text);
+  --page-text-soft: var(--night-page-text-soft);
+  --page-text-muted: var(--night-page-text-muted);
+  --page-shadow: 0 32px 90px rgba(0, 0, 0, 0.28);
+  --page-accent-soft: rgba(178, 156, 136, 0.14);
+}
+
+.frame {
+  min-height: 100vh;
+  padding: 32px 36px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 26px 42px;
+  min-height: calc(100vh - 64px);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 22px;
+  align-items: start;
+  align-content: start;
+}
+
+.timeBlock {
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+
+.timeValue {
+  font-size: clamp(4rem, 5.8vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  color: var(--page-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip {
+  border: 1px solid var(--page-line);
+  background: var(--page-surface);
+  color: var(--page-text-soft);
+  padding: 7px 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.locationChipButton {
+  display: inline-grid;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+}
+
+.locationChipButton:hover,
+.locationChipButton:focus-visible {
+  border-color: var(--page-line-strong);
+  color: var(--page-text);
+}
+
+.locationChipButton:focus-visible {
+  outline: none;
+}
+
+.locationChipHint {
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  opacity: 0.68;
+}
+
+.artPanel {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+  display: grid;
+  min-height: 0;
+}
+
+.artStack {
+  min-width: 0;
+  min-height: 0;
+}
+
+.artFrame {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.artViewport {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.artSurface {
+  position: relative;
+  align-self: center;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.artImage {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  object-position: left center;
+  transition: filter 180ms ease;
+}
+
+.artMeta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .artSurface:hover .artImage {
+    filter: brightness(0.68);
+  }
+
+  .artSurface:hover .artMeta {
+    opacity: 1;
+  }
+}
+
+.artFallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  text-align: center;
+  color: var(--page-text-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+.artTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.85vw, 1.9rem);
+  line-height: 1.05;
+  color: var(--art-text);
+  text-wrap: balance;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.artSubtitle {
+  margin-top: 6px;
+  color: var(--art-text-soft);
+  font-size: 0.94rem;
+  line-height: 1.45;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+}
+
+.artByline {
+  color: var(--art-text);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+}
+
+.artYear {
+  margin-top: 2px;
+  color: var(--art-text-soft);
+  font-size: 0.94rem;
+  line-height: 1.35;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.32);
+}
+
+.column {
+  grid-column: 2 / 3;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 18px;
+  min-height: 0;
+}
+
+.middlePanels {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  min-height: 0;
+}
+
+.panel {
+  border-top: 1px solid var(--page-line-strong);
+  padding-top: 14px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.panelTitleRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.panelTitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--page-text-muted);
+}
+
+.panelMeta {
+  font-size: 0.76rem;
+  color: var(--page-text-muted);
+}
+
+.weatherHeadline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: end;
+}
+
+.weatherBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+}
+
+.weatherPanel {
+  display: grid;
+  min-height: 0;
+}
+
+.weatherChipWrap {
+  display: flex;
+  align-items: flex-end;
+}
+
+.temperature {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.7rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+}
+
+.weatherSummary {
+  display: grid;
+  gap: 2px;
+}
+
+.weatherCondition {
+  font-size: 1.05rem;
+}
+
+.weatherDetails {
+  color: var(--page-text-soft);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.agendaItem,
+.taskItem {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--page-line);
+}
+
+.agendaItem:last-child,
+.taskItem:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.agendaTime {
+  color: var(--page-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.agendaTitle,
+.taskTitle,
+.spotifyTitle {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.quietText {
+  color: var(--page-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.spotifyStrip {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.footer {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+  min-height: 0;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.inlineLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.placeholder {
+  padding: 18px 0 10px;
+  color: var(--page-text-soft);
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .artPanel,
+  .footer,
+  .column {
+    grid-column: 1 / -1;
+  }
+
+  .artPanel {
+    grid-row: auto;
+  }
+
+  .artStack {
+    width: 100%;
+  }
+
+  .column {
+    grid-row: auto;
+    grid-template-rows: auto auto auto;
+  }
+
+  .masthead {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .timeBlock,
+  .spotifyStrip {
+    justify-items: start;
+    justify-self: start;
+  }
+
+  .footer {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .frame {
+    padding: 16px;
+  }
+
+  .layout {
+    gap: 18px;
+    min-height: auto;
+  }
+
+  .weatherHeadline,
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .artMeta {
+    padding: 18px;
+  }
+
+  .artStack {
+    width: 100%;
+  }
+
+  .artFrame {
+    height: min(68vh, 760px);
+  }
+}
